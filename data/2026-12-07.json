@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "generated_at": "2026-12-07 09:30",
+ "generated_at": "2026-12-07 10:30",
  "hours_window": 30,
  "count": 30,
  "sources_ok": 20,
@@ -49,7 +49,7 @@
     "泥石流"
    ],
    "time": "12-06 22:35",
-   "score": 23.6,
+   "score": 23.5,
    "level": 2,
    "why": "泥石流",
    "tier": "must",
@@ -70,7 +70,7 @@
    "words": [
     "地震"
    ],
-   "time": "12-07 09:01",
+   "time": "",
    "score": 22.9,
    "level": 2,
    "why": "地震",
@@ -137,7 +137,7 @@
     "导弹"
    ],
    "time": "12-06 18:01",
-   "score": 21.1,
+   "score": 20.9,
    "level": 2,
    "why": "导弹",
    "tier": "must",
@@ -156,6 +156,11 @@
      "src": "华尔街见闻·文章",
      "t": "美国国家安全局拟对AI密码学研究设限，谷歌、OpenAI、Anthropic已暂停相关工作",
      "u": "https://wallstreetcn.com/articles/3787463"
+    },
+    {
+     "src": "IT之家",
+     "t": "OpenAI 营收增速放缓，软银信用风险飙升至 2009 年以来最高水平",
+     "u": "https://www.ithome.com/1/037/865.htm"
     }
    ],
    "topics": [
@@ -163,31 +168,11 @@
    ],
    "words": [],
    "time": "12-07 06:56",
-   "score": 17.7,
+   "score": 17.6,
    "level": 2,
    "why": "监管司法·国家安全",
    "tier": "",
    "group": "IT之家",
-   "ai": ""
-  },
-  {
-   "id": "2102d9c9c4a990dd",
-   "title": "Todd Blanche Says There Is No Evidence Jensen Huang, Nvidia CEO, Was National Security Risk",
-   "link": "https://www.nytimes.com/2026/12/06/us/politics/jensen-huang-attorney-general.html",
-   "summary": "“I don’t even know that she is a spy,” the attorney general said on Sunday, referring to the woman with whom Jensen Huang, the leader of Nvidia, has admitted to having an affair.",
-   "body": "",
-   "source": "纽约时报·美国",
-   "also": [],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [],
-   "time": "12-07 02:07",
-   "score": 17.1,
-   "level": 2,
-   "why": "监管司法·national security",
-   "tier": "must",
-   "group": "nyt",
    "ai": ""
   },
   {
@@ -244,6 +229,26 @@
    "ai": ""
   },
   {
+   "id": "2102d9c9c4a990dd",
+   "title": "Todd Blanche Says There Is No Evidence Jensen Huang, Nvidia CEO, Was National Security Risk",
+   "link": "https://www.nytimes.com/2026/12/06/us/politics/jensen-huang-attorney-general.html",
+   "summary": "“I don’t even know that she is a spy,” the attorney general said on Sunday, referring to the woman with whom Jensen Huang, the leader of Nvidia, has admitted to having an affair.",
+   "body": "",
+   "source": "纽约时报·美国",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [],
+   "time": "12-07 02:07",
+   "score": 17.0,
+   "level": 2,
+   "why": "监管司法·national security",
+   "tier": "must",
+   "group": "nyt",
+   "ai": ""
+  },
+  {
    "id": "df10cd5cc0df5bdc",
    "title": "GOP Lawmakers Turn Up Pressure on Lutnick to Answer on Nvidia Chip Exports to China",
    "link": "https://www.nytimes.com/2026/12/06/us/politics/howard-lutnick-republicans.html",
@@ -256,11 +261,31 @@
    ],
    "words": [],
    "time": "12-07 00:41",
-   "score": 16.9,
+   "score": 16.8,
    "level": 2,
    "why": "监管司法·lawmakers",
    "tier": "must",
    "group": "nyt",
+   "ai": ""
+  },
+  {
+   "id": "a77b7ae2a4df2341",
+   "title": "黄仁勋或许只是开始：消息称美国多家科技公司成立“作战室”，模拟应对质询",
+   "link": "https://www.ithome.com/1/037/786.htm",
+   "summary": "IT之家 12 月 6 日消息，据 BBC 援引多名知情人士的消息报道称，英伟达 CEO 黄仁勋在参议院遭到的严厉质询，或许只是该国科技巨头即将迎来考验的前奏。 消息人士表示，特朗普的白宫宴会厅翻修工程将受到民主党的严格审查。批评人士认为，各公司向宴会厅翻修项目捐款是为了换取对本届政府的影响力。 该消息人士认为， 所有为该项目出资的公司负责人“至少都将被传唤参加监督听证会” 。向该项目提供资金的公司包括苹果、Meta、微软、谷歌、亚马逊、英伟达等。 IT之家从报道获悉，一名专门服务科技企业的美国政治顾问透露， 许多大型科技公司内部已经开始在所谓的“作战室”举行会议 ，期间公司高管们正在其中推演并排练如何应对议员们势必抛出的质询。 眼下各家公司正密集开会，评估自身面临的监管审查风险，盘点高管与特朗普公开互动的频率、出席活动的次数以及捐款金额。 此外，据三位了解华盛顿近期内部讨论的人士透露，随",
+   "body": "",
+   "source": "IT之家",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [],
+   "time": "",
+   "score": 16.6,
+   "level": 2,
+   "why": "监管司法·质询",
+   "tier": "",
+   "group": "IT之家",
    "ai": ""
   },
   {
@@ -276,29 +301,9 @@
    ],
    "words": [],
    "time": "12-06 22:58",
-   "score": 16.7,
-   "level": 2,
-   "why": "监管司法·司法部",
-   "tier": "",
-   "group": "IT之家",
-   "ai": ""
-  },
-  {
-   "id": "a77b7ae2a4df2341",
-   "title": "黄仁勋或许只是开始：消息称美国多家科技公司成立“作战室”，模拟应对质询",
-   "link": "https://www.ithome.com/1/037/786.htm",
-   "summary": "IT之家 12 月 6 日消息，据 BBC 援引多名知情人士的消息报道称，英伟达 CEO 黄仁勋在参议院遭到的严厉质询，或许只是该国科技巨头即将迎来考验的前奏。 消息人士表示，特朗普的白宫宴会厅翻修工程将受到民主党的严格审查。批评人士认为，各公司向宴会厅翻修项目捐款是为了换取对本届政府的影响力。 该消息人士认为， 所有为该项目出资的公司负责人“至少都将被传唤参加监督听证会” 。向该项目提供资金的公司包括苹果、Meta、微软、谷歌、亚马逊、英伟达等。 IT之家从报道获悉，一名专门服务科技企业的美国政治顾问透露， 许多大型科技公司内部已经开始在所谓的“作战室”举行会议 ，期间公司高管们正在其中推演并排练如何应对议员们势必抛出的质询。 眼下各家公司正密集开会，评估自身面临的监管审查风险，盘点高管与特朗普公开互动的频率、出席活动的次数以及捐款金额。 此外，据三位了解华盛顿近期内部讨论的人士透露，随",
-   "body": "",
-   "source": "IT之家",
-   "also": [],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [],
-   "time": "12-06 22:37",
    "score": 16.6,
    "level": 2,
-   "why": "监管司法·质询",
+   "why": "监管司法·司法部",
    "tier": "",
    "group": "IT之家",
    "ai": ""
@@ -389,7 +394,7 @@
     "美联储"
    ],
    "time": "12-06 15:58",
-   "score": 14.8,
+   "score": 14.7,
    "level": 1,
    "why": "降息",
    "tier": "",
@@ -574,7 +579,7 @@
    ],
    "words": [],
    "time": "12-07 08:50",
-   "score": 10.9,
+   "score": 10.8,
    "level": 1,
    "why": "",
    "tier": "",
@@ -634,7 +639,7 @@
    ],
    "words": [],
    "time": "12-06 11:08",
-   "score": 8.2,
+   "score": 8.1,
    "level": 1,
    "why": "",
    "tier": "",
