@@ -1,9 +1,9 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10 09:30",
+ "generated_at": "2026-12-10 10:30",
  "hours_window": 30,
- "count": 52,
- "sources_ok": 20,
+ "count": 57,
+ "sources_ok": 19,
  "sources_total": 21,
  "topics_order": [
   "美国重大",
@@ -49,7 +49,7 @@
     "导弹"
    ],
    "time": "12-10 08:20",
-   "score": 22.9,
+   "score": 22.7,
    "level": 2,
    "why": "导弹",
    "tier": "must",
@@ -71,11 +71,33 @@
     "停火"
    ],
    "time": "12-10 07:39",
-   "score": 22.8,
+   "score": 22.6,
    "level": 2,
    "why": "停火",
    "tier": "must",
    "group": "chinanews",
+   "ai": ""
+  },
+  {
+   "id": "cde2da16ea05da86",
+   "title": "英伟达补交 10-Q 季度报告，披露正接受美国 SEC、司法部与商务部调查",
+   "link": "https://www.ithome.com/1/039/614.htm",
+   "summary": "IT之家 12 月 10 日消息，英伟达于当地时间周三提交了延迟已久的 10-Q 季度报告，并在报告中披露，公司目前正接受美国证券交易委员会（SEC）、司法部以及商务部的调查。这些机构正在审查英伟达与部分客户的关联、出口管制合规情况，以及 CEO 黄仁勋（Jensen Huang）的个人关系与行为。 据 CNBC 报道，一位知情人士透露，在英伟达上周五宣布推迟提交报告后，公司财务团队连夜加班，以赶在截止日期前提交报告。 在另一份 8-K 文件中，英伟达表示， 黄仁勋在复职后将只领取 1 美元的年薪 。报告还指出，包括 CFO 科莱特 · 克雷斯（Colette Kress）和总法律顾问蒂姆 · 特特（Tim Teter）在内的四名高管，每人将获得 1,500 万美元 （IT之家注：现汇率约合 1 亿元人民币） 的股权奖励。 投资者此前一直对英伟达未能按时提交报告感到担忧，这导致其股价在本周",
+   "body": "",
+   "source": "IT之家",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "SEC"
+   ],
+   "time": "12-10 09:24",
+   "score": 19.9,
+   "level": 2,
+   "why": "监管司法·司法部、商务部",
+   "tier": "",
+   "group": "IT之家",
    "ai": ""
   },
   {
@@ -95,7 +117,7 @@
     "战争",
     "伊朗"
    ],
-   "time": "12-10 09:12",
+   "time": "",
    "score": 19.0,
    "level": 1,
    "why": "",
@@ -141,12 +163,68 @@
     "美联储",
     "联邦基金利率"
    ],
-   "time": "12-10 08:49",
+   "time": "",
    "score": 16.9,
    "level": 1,
    "why": "联邦基金利率",
    "tier": "",
    "group": "36氪",
+   "ai": ""
+  },
+  {
+   "id": "b91e48b3105307e6",
+   "title": "美众议院通过临时预算案以避免政府“停摆”",
+   "link": "https://www.chinanews.com.cn/gj/2026/12-10/10745896.shtml",
+   "summary": "中新社华盛顿12月9日电(记者 沙晗汀)美国国会众议院当地时间9日通过一项临时预算案，以避免部分联邦政府部门自12日零时因资金用尽“停摆”。在当天的投票中，344票赞成、74票反对，该临时预算案获得通过。该预算案将为大部分联邦政府部门提供资金至明年3月19日，将为美国退伍军人事务部、立法机构及军事建设项目提供资金至明年9月底。按照规定，众议院通过的法案需在参议院审议并表决，在表决通过后，由总统签字生效。据美媒报道，目前，国会两院在政府预算案上存在分歧。参议院共和党人已推出一个不同版本的临时预算案，较众议院通过版本更为“全面”，包括用于补充武器弹药的资金以及用于一些农业、医疗项目资金等。",
+   "body": "中新社华盛顿12月9日电(记者 沙晗汀)美国国会众议院当地时间9日通过一项临时预算案，以避免部分联邦政府部门自12日零时因资金用尽“停摆”。在当天的投票中，344票赞成、74票反对，该临时预算案获得通过。该预算案将为大部分联邦政府部门提供资金至明年3月19日，将为美国退伍军人事务部、立法机构及军事建设项目提供资金至明年9月底。按照规定，众议院通过的法案需在参议院审议并表决，在表决通过后，由总统签字生效。据美媒报道，目前，国会两院在政府预算案上存在分歧。参议院共和党人已推出一个不同版本的临时预算案，较众议院通过版本更为“全面”，包括用于补充武器弹药的资金以及用于一些农业、医疗项目资金等。",
+   "source": "中国新闻网·国际",
+   "also": [
+    {
+     "src": "华尔街见闻·文章",
+     "t": "美国众议院通过临时拨款方案以避免停摆，与参议院“巨无霸”方案现分歧",
+     "u": "https://wallstreetcn.com/articles/3787740"
+    }
+   ],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "众议院"
+   ],
+   "time": "12-10 08:15",
+   "score": 14.7,
+   "level": 1,
+   "why": "停摆",
+   "tier": "must",
+   "group": "chinanews",
+   "ai": ""
+  },
+  {
+   "id": "17b6d675f209d620",
+   "title": "今夜美联储加息已成定局，1月加息“五五开”：周四的CPI将无比关键！",
+   "link": "https://wallstreetcn.com/articles/3787677",
+   "summary": "美联储将于北京时间周四凌晨2点公布利率决议，加息25个基点至4.00%-4.25%几乎没有悬念。路透调查的93位经济学家全部预期加息25个基点，货币市场对加息50个基点的定价仅约5%。 真正的不确定性在于2027年的点阵图、投票分歧，以及1月27日会议是否再度加息——目前市场定价约17个基点，接近“五五开”。 相比决议本身，华尔街更关注18.5小时后公布的11月CPI。 多数策略师认为，这份通胀数据的重要性高于美联储决议。 而在周五，纽约联储预计将重启短期国债购买，市场对月度购债规模的预期从100亿美元到150亿美元以上不等。 据彭博调查，经济学家预计美联储将在未来四个月内至少加息两次，实际上抹去去年的降息。联邦基金期货则显示，投资者当前预计12月、1月、4月均将加息。 美联储主席沃什在任内已形成“不作指引”的风格，本次预计仍不会提交自己的利率预测。这一沟通方式正把市场推向一个单点依赖：无",
+   "body": "",
+   "source": "华尔街见闻·文章",
+   "also": [
+    {
+     "src": "华尔街见闻·文章",
+     "t": "特朗普抨击加息决定：美联储陷入“通胀焦虑症”",
+     "u": "https://wallstreetcn.com/articles/3787738"
+    }
+   ],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "美联储"
+   ],
+   "time": "",
+   "score": 16.6,
+   "level": 1,
+   "why": "加息",
+   "tier": "",
+   "group": "华尔街见闻·文章",
    "ai": ""
   },
   {
@@ -171,7 +249,7 @@
     "美联储"
    ],
    "time": "12-10 07:17",
-   "score": 16.7,
+   "score": 16.6,
    "level": 1,
    "why": "加息",
    "tier": "must",
@@ -179,60 +257,23 @@
    "ai": ""
   },
   {
-   "id": "a28b03ee7be92a70",
-   "title": "美国众议院通过临时拨款方案以避免停摆，与参议院“巨无霸”方案现分歧",
-   "link": "https://wallstreetcn.com/articles/3787740",
-   "summary": "美国国会众议院与参议院正围绕短期支出法案展开博弈，双方截然不同的立法路径令本周末联邦政府陷入短暂停摆的风险显著上升。 12月9日周三， 美国众议院以压倒性多数通过了一项临时拨款决议，旨在将现有政府资金水平基本维持至3月19日。 与此同时，参议院正酝酿推动一项规模更庞大、更具雄心的综合法案，计划将国防授权及农业政策等重磅一揽子方案纳入其中。 联邦政府现有资金将于美东时间周五晚上11点59分正式耗尽。若两院无法在此之前弥合分歧并将最终法案送交签署生效，美国政府双休日短暂停摆将不可避免 ，这也为第119届国会任期结束前的立法议程与市场预期增添了直接的不确定性。 众议院议长Mike Johnson与参议院多数党领袖John Thune近期分别就各自方案发声，凸显出共和党内部在优先解决拨款问题还是捆绑推进重大立法上的策略分歧，两院角力正将财政悬崖的紧迫性推向高潮。 众议院快速通道推进“干净”延续决议",
+   "id": "112e06a1eaed048a",
+   "title": "纽约时报起诉 SpaceX 以阻止 Grok 实时窃取其新闻",
+   "link": "https://www.solidot.org/story?sid=86126",
+   "summary": "《纽约时报》起诉 SpaceX，指控其聊天机器人 Grok 实时窃取其新闻并重构文章，以损害《纽约时报》的利益留住 X 平台用户。SpaceX CEO 马斯克（Elon Musk）今年早些时候在 X 上曾公开指责 Anthropic 大规模窃取训练数据，而当马斯克承认自己的公司在做同样的事时辩解说“至少不会表现得自鸣得意、道貌岸然或虚伪”。《纽约时报》还指控 Grok 帮助用户绕过付费墙。《纽约时报》曾就此事向 SpaceXSI 发出警告，但情况未发生任何改变。它的测试显示，Grok 会毫不犹豫生成“逐字照搬时报内容、对其进行高度概括，或模仿其风格”的输出。它寻求 SpaceXSI 交出其利用《纽约时报》内容获得的所有利润，以及销毁所有基于其内容训练出的模型。",
    "body": "",
-   "source": "华尔街见闻·文章",
-   "also": [
-    {
-     "src": "中国新闻网·国际",
-     "t": "美众议院通过临时预算案以避免政府“停摆”",
-     "u": "https://www.chinanews.com.cn/gj/2026/12-10/10745896.shtml"
-    }
-   ],
+   "source": "Solidot 奇客",
+   "also": [],
    "topics": [
     "美国重大"
    ],
-   "words": [
-    "参议院",
-    "众议院"
-   ],
-   "time": "12-10 06:45",
-   "score": 16.7,
-   "level": 1,
-   "why": "停摆",
+   "words": [],
+   "time": "12-09 21:56",
+   "score": 16.4,
+   "level": 2,
+   "why": "监管司法·起诉",
    "tier": "",
-   "group": "华尔街见闻·文章",
-   "ai": ""
-  },
-  {
-   "id": "17b6d675f209d620",
-   "title": "今夜美联储加息已成定局，1月加息“五五开”：周四的CPI将无比关键！",
-   "link": "https://wallstreetcn.com/articles/3787677",
-   "summary": "美联储将于北京时间周四凌晨2点公布利率决议，加息25个基点至4.00%-4.25%几乎没有悬念。路透调查的93位经济学家全部预期加息25个基点，货币市场对加息50个基点的定价仅约5%。 真正的不确定性在于2027年的点阵图、投票分歧，以及1月27日会议是否再度加息——目前市场定价约17个基点，接近“五五开”。 相比决议本身，华尔街更关注18.5小时后公布的11月CPI。 多数策略师认为，这份通胀数据的重要性高于美联储决议。 而在周五，纽约联储预计将重启短期国债购买，市场对月度购债规模的预期从100亿美元到150亿美元以上不等。 据彭博调查，经济学家预计美联储将在未来四个月内至少加息两次，实际上抹去去年的降息。联邦基金期货则显示，投资者当前预计12月、1月、4月均将加息。 美联储主席沃什在任内已形成“不作指引”的风格，本次预计仍不会提交自己的利率预测。这一沟通方式正把市场推向一个单点依赖：无",
-   "body": "",
-   "source": "华尔街见闻·文章",
-   "also": [
-    {
-     "src": "华尔街见闻·文章",
-     "t": "特朗普抨击加息决定：美联储陷入“通胀焦虑症”",
-     "u": "https://wallstreetcn.com/articles/3787738"
-    }
-   ],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [
-    "美联储"
-   ],
-   "time": "12-09 14:35",
-   "score": 16.6,
-   "level": 1,
-   "why": "加息",
-   "tier": "",
-   "group": "华尔街见闻·文章",
+   "group": "Solidot 奇客",
    "ai": ""
   },
   {
@@ -275,32 +316,12 @@
    "words": [
     "美联储"
    ],
-   "time": "12-10 05:00",
+   "time": "",
    "score": 16.4,
    "level": 1,
    "why": "加息",
    "tier": "",
    "group": "华尔街见闻·文章",
-   "ai": ""
-  },
-  {
-   "id": "112e06a1eaed048a",
-   "title": "纽约时报起诉 SpaceX 以阻止 Grok 实时窃取其新闻",
-   "link": "https://www.solidot.org/story?sid=86126",
-   "summary": "《纽约时报》起诉 SpaceX，指控其聊天机器人 Grok 实时窃取其新闻并重构文章，以损害《纽约时报》的利益留住 X 平台用户。SpaceX CEO 马斯克（Elon Musk）今年早些时候在 X 上曾公开指责 Anthropic 大规模窃取训练数据，而当马斯克承认自己的公司在做同样的事时辩解说“至少不会表现得自鸣得意、道貌岸然或虚伪”。《纽约时报》还指控 Grok 帮助用户绕过付费墙。《纽约时报》曾就此事向 SpaceXSI 发出警告，但情况未发生任何改变。它的测试显示，Grok 会毫不犹豫生成“逐字照搬时报内容、对其进行高度概括，或模仿其风格”的输出。它寻求 SpaceXSI 交出其利用《纽约时报》内容获得的所有利润，以及销毁所有基于其内容训练出的模型。",
-   "body": "",
-   "source": "Solidot 奇客",
-   "also": [],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [],
-   "time": "12-09 21:56",
-   "score": 16.6,
-   "level": 2,
-   "why": "监管司法·起诉",
-   "tier": "",
-   "group": "Solidot 奇客",
    "ai": ""
   },
   {
@@ -318,35 +339,12 @@
     "特朗普",
     "美联储"
    ],
-   "time": "12-09 11:54",
+   "time": "",
    "score": 16.3,
    "level": 1,
    "why": "降息",
    "tier": "",
    "group": "华尔街见闻·文章",
-   "ai": ""
-  },
-  {
-   "id": "9ceda2ac6c7d049e",
-   "title": "Federal Reserve issues FOMC statement",
-   "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-   "summary": "Official websites use .govA .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPSA lock (LockLocked padlock icon) or https:// means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.",
-   "body": "Official websites use .govA .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPSA lock (LockLocked padlock icon) or https:// means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.",
-   "source": "美联储·货币政策",
-   "also": [],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [
-    "FOMC",
-    "Federal Reserve"
-   ],
-   "time": "12-10 03:00",
-   "score": 16.2,
-   "level": 1,
-   "why": "fomc statement",
-   "tier": "must",
-   "group": "fed",
    "ai": ""
   },
   {
@@ -373,6 +371,29 @@
    "ai": ""
   },
   {
+   "id": "9ceda2ac6c7d049e",
+   "title": "Federal Reserve issues FOMC statement",
+   "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "summary": "Official websites use .govA .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPSA lock (LockLocked padlock icon) or https:// means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.",
+   "body": "Official websites use .govA .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPSA lock (LockLocked padlock icon) or https:// means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.",
+   "source": "美联储·货币政策",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "FOMC",
+    "Federal Reserve"
+   ],
+   "time": "12-10 03:00",
+   "score": 16.1,
+   "level": 1,
+   "why": "fomc statement",
+   "tier": "must",
+   "group": "fed",
+   "ai": ""
+  },
+  {
    "id": "219330f46824e1ee",
    "title": "8点1氪丨马斯克将向遇袭身亡中国公民梁杰财捐款；英伟达股东就黄仁勋复职起诉董事会；中国黄金储备跃居全球第三",
    "link": "https://36kr.com/p/4104239164556802?f=rss",
@@ -384,12 +405,78 @@
     "美国重大"
    ],
    "words": [],
-   "time": "12-09 08:08",
+   "time": "",
    "score": 15,
    "level": 2,
    "why": "监管司法·起诉",
    "tier": "",
    "group": "36氪",
+   "ai": ""
+  },
+  {
+   "id": "af42a3d4a0f37ddf",
+   "title": "美联储年内第二次加息落地，明年或再加息2次，黄金ETF博时(159937)跟踪指数早盘最高涨超1%",
+   "link": "https://www.jiemian.com/article/15429431.html",
+   "summary": "黄金ETF博时(159937)跟踪AU9999早盘最高涨超1%，流动性佳；美联储年内第二次加息25BP，点阵图偏鹰，金价突破3850美元/盎司。截至2026年12月10日 09:42，黄金ETF博时(159937)跟踪指数AU9999上涨0.09%，早盘最高涨超1%。流动性方面，黄金ETF博时盘中换手0.35%，成交1.31亿元。拉长时间看，截至12月9日，黄金ETF博时近1年日均成交11.61亿元。美联储12月议息会议如期加息25个基点，联邦基金利率目标区间升至4.00%-4.25%，为9月以来第二次加息。声明显示，委员们以12-0的投票比例通过此次利率决定。",
+   "body": "黄金ETF博时(159937)跟踪AU9999早盘最高涨超1%，流动性佳；美联储年内第二次加息25BP，点阵图偏鹰，金价突破3850美元/盎司。截至2026年12月10日 09:42，黄金ETF博时(159937)跟踪指数AU9999上涨0.09%，早盘最高涨超1%。流动性方面，黄金ETF博时盘中换手0.35%，成交1.31亿元。拉长时间看，截至12月9日，黄金ETF博时近1年日均成交11.61亿元。美联储12月议息会议如期加息25个基点，联邦基金利率目标区间升至4.00%-4.25%，为9月以来第二次加息。声明显示，委员们以12-0的投票比例通过此次利率决定。",
+   "source": "界面新闻",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "美联储"
+   ],
+   "time": "12-10 10:04",
+   "score": 14.9,
+   "level": 1,
+   "why": "加息",
+   "tier": "",
+   "group": "界面新闻",
+   "ai": ""
+  },
+  {
+   "id": "ed108545f7b2422f",
+   "title": "韩国称将密切监测美联储加息对金融和外汇市场影响",
+   "link": "https://36kr.com/newsflashes/4105757252028160?f=rss",
+   "summary": "根据韩国政府联合声明，韩国当局将继续监测美联储加息对国内金融和外汇市场的影响。政府将继续为启动股市稳定基金做准备；将密切评估全球人工智能产业发展和贸易环境变化对国内股市的影响。随着利率上升，当局将密切监测脆弱企业和行业面临的信用风险。声明称，受经济增长预测上调以及出口商抛售美元的支撑，韩元汇率稳定在1300区间的低端至中段。（新浪财经）",
+   "body": "",
+   "source": "36氪",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "美联储"
+   ],
+   "time": "12-10 09:52",
+   "score": 14.9,
+   "level": 1,
+   "why": "加息",
+   "tier": "",
+   "group": "36氪",
+   "ai": ""
+  },
+  {
+   "id": "0a644bc1f1d7c1f7",
+   "title": "Trump Halts Funding for California Coastal Commission, Escalating a Feud",
+   "link": "https://www.nytimes.com/2026/12/09/us/california-coastal-commission-trump.html",
+   "summary": "The Trump administration accused the state commission of ignoring offshore oil needs and showing political bias. Gov. Gavin Newsom criticized the move, saying the state “will not back down.”",
+   "body": "",
+   "source": "纽约时报·美国",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "Trump"
+   ],
+   "time": "12-10 09:42",
+   "score": 14.9,
+   "level": 1,
+   "why": "halts",
+   "tier": "must",
+   "group": "nyt",
    "ai": ""
   },
   {
@@ -422,45 +509,12 @@
    "words": [
     "美联储"
    ],
-   "time": "12-10 08:51",
+   "time": "",
    "score": 14.9,
    "level": 1,
    "why": "流动性",
    "tier": "",
    "group": "36氪",
-   "ai": ""
-  },
-  {
-   "id": "5be8bea1d504942f",
-   "title": "美联储宣布加息25个基点",
-   "link": "https://www.chinanews.com.cn/gj/2026/12-10/10745872.shtml",
-   "summary": "当地时间12月9日，美国联邦储备委员会以12票赞成、0票反对的结果，宣布将联邦基金利率目标区间上调25个基点，到4.00%至4.25%。这是美联储9月中旬启动加息以来第二次加息，符合市场预期。美国联邦储备委员会表示，此次政策行动将有助于推动通胀及时回落至委员会设定的2%目标。委员会将致力于实现物价稳定。委员会官员对2026年年底联邦基金利率的预测中值为4.1%，对2027年底联邦基金利率的预测中值为4.6%。",
-   "body": "当地时间12月9日，美国联邦储备委员会以12票赞成、0票反对的结果，宣布将联邦基金利率目标区间上调25个基点，到4.00%至4.25%。这是美联储9月中旬启动加息以来第二次加息，符合市场预期。美国联邦储备委员会表示，此次政策行动将有助于推动通胀及时回落至委员会设定的2%目标。委员会将致力于实现物价稳定。委员会官员对2026年年底联邦基金利率的预测中值为4.1%，对2027年底联邦基金利率的预测中值为4.6%。",
-   "source": "中国新闻网·国际",
-   "also": [
-    {
-     "src": "澎湃新闻",
-     "t": "美联储如期加息25个基点，点阵图预计明年或再加息两次（附声明全文）",
-     "u": "https://m.thepaper.cn/newsDetail_forward_34661854"
-    },
-    {
-     "src": "澎湃新闻",
-     "t": "牛市早报｜美联储加息25个基点，上交所召开市场专家座谈会",
-     "u": "https://m.thepaper.cn/newsDetail_forward_34662770"
-    }
-   ],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [
-    "美联储"
-   ],
-   "time": "",
-   "score": 14.6,
-   "level": 1,
-   "why": "加息",
-   "tier": "must",
-   "group": "chinanews",
    "ai": ""
   },
   {
@@ -486,25 +540,25 @@
    "ai": ""
   },
   {
-   "id": "0a644bc1f1d7c1f7",
-   "title": "Trump Halts Funding for California Coastal Commission, Escalating a Feud",
-   "link": "https://www.nytimes.com/2026/12/09/us/california-coastal-commission-trump.html",
-   "summary": "The Trump administration accused the state commission of ignoring offshore oil needs and showing political bias.",
-   "body": "",
-   "source": "纽约时报·美国",
+   "id": "5be8bea1d504942f",
+   "title": "美联储宣布加息25个基点",
+   "link": "https://www.chinanews.com.cn/gj/2026/12-10/10745872.shtml",
+   "summary": "当地时间12月9日，美国联邦储备委员会以12票赞成、0票反对的结果，宣布将联邦基金利率目标区间上调25个基点，到4.00%至4.25%。这是美联储9月中旬启动加息以来第二次加息，符合市场预期。美国联邦储备委员会表示，此次政策行动将有助于推动通胀及时回落至委员会设定的2%目标。委员会将致力于实现物价稳定。委员会官员对2026年年底联邦基金利率的预测中值为4.1%，对2027年底联邦基金利率的预测中值为4.6%。",
+   "body": "当地时间12月9日，美国联邦储备委员会以12票赞成、0票反对的结果，宣布将联邦基金利率目标区间上调25个基点，到4.00%至4.25%。这是美联储9月中旬启动加息以来第二次加息，符合市场预期。美国联邦储备委员会表示，此次政策行动将有助于推动通胀及时回落至委员会设定的2%目标。委员会将致力于实现物价稳定。委员会官员对2026年年底联邦基金利率的预测中值为4.1%，对2027年底联邦基金利率的预测中值为4.6%。",
+   "source": "中国新闻网·国际",
    "also": [],
    "topics": [
     "美国重大"
    ],
    "words": [
-    "Trump"
+    "美联储"
    ],
-   "time": "12-10 05:22",
-   "score": 14.5,
+   "time": "12-10 05:56",
+   "score": 14.4,
    "level": 1,
-   "why": "halts",
+   "why": "加息",
    "tier": "must",
-   "group": "nyt",
+   "group": "chinanews",
    "ai": ""
   },
   {
@@ -521,7 +575,7 @@
    "words": [
     "美联储"
    ],
-   "time": "12-10 03:45",
+   "time": "",
    "score": 14.3,
    "level": 1,
    "why": "加息",
@@ -559,7 +613,7 @@
    "words": [
     "美联储"
    ],
-   "time": "12-10 03:11",
+   "time": "",
    "score": 14.2,
    "level": 1,
    "why": "点阵图",
@@ -583,11 +637,39 @@
     "Federal Reserve"
    ],
    "time": "12-10 03:00",
-   "score": 14.2,
+   "score": 14.1,
    "level": 1,
    "why": "",
    "tier": "must",
    "group": "fed",
+   "ai": ""
+  },
+  {
+   "id": "323ac845c86b0a53",
+   "title": "韩国央行将延长金融机构超额外汇储备的利息支付期限六个月",
+   "link": "https://36kr.com/newsflashes/4105769840101127?f=rss",
+   "summary": "韩国央行将延长金融机构超额外汇储备的利息支付期限六个月。（财联社）",
+   "body": "",
+   "source": "36氪",
+   "also": [
+    {
+     "src": "界面新闻",
+     "t": "韩国央行将金融机构超额外汇储备的利息支付期限延长六个月",
+     "u": "https://www.jiemian.com/article/15429543.html"
+    }
+   ],
+   "topics": [
+    "突发事件"
+   ],
+   "words": [
+    "韩国央行"
+   ],
+   "time": "12-10 10:05",
+   "score": 13.9,
+   "level": 1,
+   "why": "外汇储备",
+   "tier": "",
+   "group": "36氪",
    "ai": ""
   },
   {
@@ -626,7 +708,7 @@
    "words": [
     "特朗普"
    ],
-   "time": "12-09 23:49",
+   "time": "",
    "score": 13.8,
    "level": 1,
    "why": "暴跌",
@@ -694,7 +776,7 @@
     "Europe"
    ],
    "time": "12-09 20:17",
-   "score": 13.3,
+   "score": 13.2,
    "level": 1,
    "why": "",
    "tier": "must",
@@ -713,7 +795,7 @@
     "美国重大"
    ],
    "words": [],
-   "time": "12-10 08:52",
+   "time": "",
    "score": 12.9,
    "level": 1,
    "why": "禁令",
@@ -722,20 +804,26 @@
    "ai": ""
   },
   {
-   "id": "c1feb34982dfd3e3",
-   "title": "美国务卿鲁比奥：俄乌冲突难以速决，泽连斯基对美“忘恩负义”",
-   "link": "https://m.thepaper.cn/newsDetail_forward_34665461",
-   "summary": "美国国务卿鲁比奥9日表示，俄乌冲突不会很快结束，但最终需要通过谈判来解决。他批评乌克兰总统泽连斯基在美国援乌问题上“忘恩负义”。 鲁比奥当天在美国务院举行的新闻发布会上说，这场已持续近5年的冲突目前远未到即将解决的关头，“不会在未来两三周内结束”。但这场冲突终将结束，而且最终必然是通过谈判来终结，“即便尚未取得预期结果，也不意味着就该停止尝试”。 他还说，局势何时变化永远无法预知，“我们既要做好应对最坏情况的准备，也要为实现最好的结果而努力”。 在问及泽连斯基8日接受美国《政治报》网站采访时称美国总统特朗普不希望乌克兰赢得战争时，鲁比奥称泽连斯基这番言论“忘恩负义”，并称“美国向乌克兰提供的援助比世界上任何国家都多……泽连斯基总统对美国唯一应该表达的就是赞赏和感激之情”。 特朗普7日敦促国会尽快通过新的拨款法案，称若政府再次“停摆”，将撤回部署在全球各地的美军并停止对包括乌克兰在内的对外援",
+   "id": "177d0c0edf640e81",
+   "title": "鲁比奥批泽连斯基“忘恩负义”：没有美国，乌克兰作为主权国早就不存在",
+   "link": "https://m.thepaper.cn/newsDetail_forward_34665860",
+   "summary": "当地时间12月9日，美国国务卿鲁比奥表示，俄乌冲突不会很快结束，但最终需要通过谈判来解决。他批评乌克兰总统泽连斯基在美国援乌问题上“忘恩负义”。",
    "body": "",
    "source": "澎湃新闻",
-   "also": [],
+   "also": [
+    {
+     "src": "澎湃新闻",
+     "t": "美国务卿鲁比奥：俄乌冲突难以速决，泽连斯基对美“忘恩负义”",
+     "u": "https://m.thepaper.cn/newsDetail_forward_34665461"
+    }
+   ],
    "topics": [
     "美国重大"
    ],
    "words": [
-    "国务卿"
+    "乌克兰"
    ],
-   "time": "",
+   "time": "12-10 09:30",
    "score": 12.9,
    "level": 1,
    "why": "",
@@ -756,7 +844,7 @@
    ],
    "words": [],
    "time": "12-10 08:23",
-   "score": 12.9,
+   "score": 12.7,
    "level": 1,
    "why": "shutdown",
    "tier": "must",
@@ -777,7 +865,7 @@
    "words": [
     "加拿大央行"
    ],
-   "time": "12-09 23:13",
+   "time": "",
    "score": 12.7,
    "level": 1,
    "why": "加息",
@@ -800,7 +888,7 @@
     "Trump"
    ],
    "time": "12-10 03:25",
-   "score": 12.2,
+   "score": 12.1,
    "level": 1,
    "why": "",
    "tier": "must",
@@ -939,26 +1027,6 @@
    "ai": ""
   },
   {
-   "id": "1cb55e06b7f5308f",
-   "title": "Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
-   "link": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
-   "summary": "Huang's conduct has led to several investigations into Nvidia's operations.",
-   "body": "",
-   "source": "BBC·商业",
-   "also": [],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [],
-   "time": "12-10 09:27",
-   "score": 11.0,
-   "level": 1,
-   "why": "",
-   "tier": "",
-   "group": "bbc",
-   "ai": ""
-  },
-  {
    "id": "37b1aedb983a37c3",
    "title": "从英伟达手中快速抢占份额！博通上季营收接近翻倍再创新高、AI芯片收入增超两倍，本季指引又超预期 | 财报见闻",
    "link": "https://wallstreetcn.com/articles/3787735",
@@ -970,12 +1038,52 @@
     "美国重大"
    ],
    "words": [],
-   "time": "12-10 09:12",
+   "time": "",
    "score": 11.0,
    "level": 1,
    "why": "",
    "tier": "",
    "group": "华尔街见闻·文章",
+   "ai": ""
+  },
+  {
+   "id": "1cb55e06b7f5308f",
+   "title": "Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
+   "link": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
+   "summary": "Huang's conduct has led to several investigations into Nvidia's operations.",
+   "body": "",
+   "source": "BBC·商业",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [],
+   "time": "12-10 10:21",
+   "score": 11.0,
+   "level": 1,
+   "why": "",
+   "tier": "",
+   "group": "bbc",
+   "ai": ""
+  },
+  {
+   "id": "b781c0aef366f880",
+   "title": "微软 CEO 纳德拉：盲目追求最强 AI，就像修了铁路却没有目的地",
+   "link": "https://www.ithome.com/1/039/627.htm",
+   "summary": "IT之家 12 月 10 日消息，科技媒体 techradar 昨日（12 月 9 日）发布博文，报道称微软首席执行官萨提亚 · 纳德拉（Satya Nadella）发表博文， 提出企业在 AI 上继续投入之前，应先回答一个问题：这项任务到底值得投入多少智能。 纳德拉于 12 月 6 日在个人博客 sn scratchpad 发表了长文《智能的两大前沿》（The Two Frontiers of Intelligence） ，剖析指出 AI 进步可以划分为 2 条路径： 一是构建智能，即不断提升模型能力； 二是利用智能进行构建，他称之为“成本与结果前沿”，即以尽可能低的成本获得可验证的业务成果。他认为，缺乏经济性支撑的能力提升，就像修了铁路却没有目的地。 针对“所有请求都交给大模型”的习惯，他直言：不要假设每项任务都需要大语言模型。企业在使用 AI 过程中，不要始终想着提高 AI 能力来解",
+   "body": "",
+   "source": "IT之家",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [],
+   "time": "12-10 10:06",
+   "score": 11.0,
+   "level": 1,
+   "why": "",
+   "tier": "",
+   "group": "IT之家",
    "ai": ""
   },
   {
@@ -990,7 +1098,7 @@
     "美国重大"
    ],
    "words": [],
-   "time": "12-10 08:47",
+   "time": "",
    "score": 10.9,
    "level": 1,
    "why": "",
@@ -1051,7 +1159,7 @@
    ],
    "words": [],
    "time": "12-10 07:38",
-   "score": 10.8,
+   "score": 10.6,
    "level": 1,
    "why": "",
    "tier": "",
@@ -1071,7 +1179,7 @@
    ],
    "words": [],
    "time": "12-10 07:09",
-   "score": 10.7,
+   "score": 10.6,
    "level": 1,
    "why": "",
    "tier": "",
@@ -1091,7 +1199,7 @@
    ],
    "words": [],
    "time": "12-10 05:21",
-   "score": 10.5,
+   "score": 10.4,
    "level": 1,
    "why": "",
    "tier": "",
@@ -1111,7 +1219,7 @@
    ],
    "words": [],
    "time": "12-09 20:49",
-   "score": 10.4,
+   "score": 10.3,
    "level": 1,
    "why": "shutdown",
    "tier": "must",
@@ -1150,7 +1258,7 @@
     "美国重大"
    ],
    "words": [],
-   "time": "12-09 14:18",
+   "time": "",
    "score": 8.6,
    "level": 1,
    "why": "",
