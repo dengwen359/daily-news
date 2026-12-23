@@ -57,6 +57,8 @@ def load_all():
     # 按「新闻发布日期」重新归组，而不是按「抓取日期」（文件命名日）。
     # 这样 11-12 23:xx 的新闻会归到 11-12 标签，不会串到 11-13（用户 2026-11-13 反馈）。
     groups = {}
+    hot_by_date = {}     # 热搜按发布日期归组；同一天取最新一次抓取的榜单
+    hot_gen = {}
     for d in raw:
         fd = d.get("date", "") or ""
         try:
@@ -73,6 +75,12 @@ def load_all():
                 fg = dt.datetime.strptime(fd + " 23:59", "%Y-%m-%d %H:%M")
             except Exception:
                 fg = None
+        # 热搜独立字段：按自己的时间归到对应日期，不混进 items
+        for h in (d.get("hot") or []):
+            hk = _publish_date(h.get("time", ""), fy, fg) or fd
+            if gen and gen >= hot_gen.get(hk, ""):
+                hot_by_date[hk] = list(d.get("hot") or [])
+                hot_gen[hk] = gen
         for it in d.get("items", []):
             key = _publish_date(it.get("time", ""), fy, fg) or fd
             g = groups.get(key)
@@ -81,7 +89,7 @@ def load_all():
                     "date": key, "gen": "", "hw": d.get("hours_window", 30),
                     "ok": d.get("sources_ok", 0), "tot": d.get("sources_total", 0),
                     "order": list(d.get("topics_order", []) or []), "items": [],
-                    "_gen": "",
+                    "hot": hot_by_date.get(key, []), "_gen": "",
                 }
             g["items"].append(it)
             # 以「最新一次抓取」的元信息为准（源在线数、栏顺序、生成时间）
@@ -93,6 +101,7 @@ def load_all():
                 g["_gen"] = gen
     days = list(groups.values())
     for g in days:
+        g["hot"] = hot_by_date.get(g["date"], [])
         g.pop("_gen", None)
     days.sort(key=lambda x: x.get("date", ""), reverse=True)
     return days[:MAX_DAYS]
@@ -151,6 +160,8 @@ def build_html(days):
             "ok": d.get("ok", d.get("sources_ok", 0)),
             "tot": d.get("tot", d.get("sources_total", 0)),
             "order": d.get("order") or d.get("topics_order", []),
+            "hot": [[h.get("word", ""), h.get("source", "")]
+                    for h in (d.get("hot") or [])],
             "items": items,
         })
 
@@ -336,11 +347,14 @@ function buildTabs(){{
   const all = [...order, ...others];
   // 从 URL 直达的分类如果当天不存在，回落到"全部"，避免开着空列表
   if (curTopic !== '__all__' && curTopic !== '__key__' && curTopic !== '__news__'
-      && !all.includes(curTopic)) {{
+      && curTopic !== '__hot__' && !all.includes(curTopic)) {{
     curTopic = '__all__';
   }}
   const tabs = $('tabs');
   let h = `<div class="tab ${{curTopic==='__all__'?'on':''}}" data-t="__all__">全部 ${{d.items.length}}</div>`;
+  if ((d.hot||[]).length) {{
+    h += `<div class="tab ${{curTopic==='__hot__'?'on':''}}" data-t="__hot__">热搜 ${{d.hot.length}}</div>`;
+  }}
   // 只按栏目分 tab，不再按"必看/重大"分层——那会让同一条新闻在
   // 必看区和栏目区各出现一次。突发条目在栏内置顶加高亮，见 render()。
   all.forEach(t => {{
@@ -380,6 +394,12 @@ function itemHTML(it, lv){{
   }}
   h += '</div>';
   return h;
+}}
+
+function hotHTML(h){{
+  return `<div class="item"><span class="tt">${{esc(h[0])}}</span>`
+    + `<div class="meta"><span>${{esc(h[1]||'热搜')}}</span>`
+    + `<span class="dot">·</span><span>热搜前3（已去重）</span></div></div>`;
 }}
 
 function esc(s){{
@@ -423,9 +443,20 @@ function render(){{
     curTopic = '__all__';
   }}
 
+  // ---- 热搜单栏 ----
+  if (curTopic === '__hot__') {{
+    const hs = d.hot || [];
+    box.innerHTML = hs.length
+      ? `<div class="grp"><div class="grp-h">热搜前3 · 抖音/微博 · ${{hs.length}}</div>`
+        + hs.map(hotHTML).join('') + '</div>'
+      : `<div class="empty">今天没有热搜数据</div>`;
+    return;
+  }}
+
   // ---- 全部：按栏目分组，每条只出现一次 ----
   if (curTopic === '__all__') {{
     const groups = [];
+    if ((d.hot||[]).length) groups.push(['__hot__', d.hot]);
     const used = new Set();
     (d.order||[]).forEach(t => {{
       // 栏内排序：突发(lv2)置顶，再按时间新→旧
@@ -446,8 +477,10 @@ function render(){{
       return;
     }}
     box.innerHTML = groups.map(([name, rows]) =>
-      `<div class="grp"><div class="grp-h">${{esc(name)}} · ${{rows.length}}</div>`
-      + rows.map(it => itemHTML(it, it.lv)).join('') + '</div>').join('');
+      `<div class="grp"><div class="grp-h">${{esc(name === '__hot__' ? '热搜前3 · 抖音/微博' : name)}} · ${{rows.length}}</div>`
+      + (name === '__hot__'
+          ? rows.map(hotHTML).join('')
+          : rows.map(it => itemHTML(it, it.lv)).join('')) + '</div>').join('');
     return;
   }}
 

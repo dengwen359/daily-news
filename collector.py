@@ -1076,7 +1076,7 @@ def clean_body_text(s):
     return s
 
 
-def build_report(items, cfg, run_time, feed_stats):
+def build_report(items, cfg, run_time, feed_stats, hot=None):
     hw = cfg.get("hours_window", 30)
     topics = cfg.get("topics", {}) or {}
     lim = cfg.get("limits", {}) or {}
@@ -1167,6 +1167,15 @@ def build_report(items, cfg, run_time, feed_stats):
             L.append("</details>")
             L.append("")
 
+    if hot:
+        L.append("---")
+        L.append("")
+        L.append("## 热搜榜（去重后）")
+        L.append("")
+        for h in hot:
+            L.append(f"- {h['word']} <sub>({h['source']} · {h.get('time', '')})</sub>")
+        L.append("")
+
     L.append("---")
     L.append("")
     L.append("<details><summary>信息源状态</summary>")
@@ -1245,7 +1254,7 @@ def select_mail_rows(items, cfg, run_time, exclude=None, pushed_titles=None):
 
 
 def build_mail_body(items, cfg, run_time, exclude=None, edition=None,
-                    pushed_titles=None):
+                    pushed_titles=None, hot=None):
     """邮件纯文本版。
 
     邮件要满足三件事：每条有原文链接、每条有正文摘录、条数不能太多。
@@ -1319,6 +1328,11 @@ def build_mail_body(items, cfg, run_time, exclude=None, edition=None,
         L.append(site)
         L.append("")
 
+    if hot:
+        L.append("")
+        L.append("【热搜前3 · 抖音/微博去重】")
+        for h in hot:
+            L.append(f"  · {h['word']}（{h['source']}）")
     L.append("— 新闻收集器自动发送，不要回复本邮件")
     return "\n".join(L), edition, sel
 
@@ -1347,7 +1361,7 @@ h3.gold{color:#a8841c}
 </style>"""
 
 
-def build_mail_html(items, cfg, run_time, sel, edition=None):
+def build_mail_html(items, cfg, run_time, sel, edition=None, hot=None):
     """HTML 版邮件：顶部一排类别按钮，点哪个跳哪个分类，
     手机邮箱里也能像网页看板那样挑着看。"""
     lim = cfg.get("limits", {}) or {}
@@ -1426,6 +1440,13 @@ def build_mail_html(items, cfg, run_time, sel, edition=None):
     for t, rows in groups:
         n2 = sum(1 for r in rows if r.get("level") == 2)
         parts.append(section(f"g-{topics_order.index(t)}", t, rows, gold=(n2 > 0)))
+
+    if hot:
+        rows = "".join(
+            f'<div class="it"><span class="tt">{e(h["word"])}</span>'
+            f'<div class="mt">{e(h["source"])} · 热搜前3（已去重）</div></div>'
+            for h in hot)
+        parts.append(section("g-hot", "热搜前3 · 抖音/微博", hot, custom=rows))
 
     if site:
         parts.append(f'<div class="board"><a href="{e(site, True)}">'
@@ -1697,7 +1718,7 @@ def ai_analyze(rows, cfg):
     _save_ai_cache(cache)
 
 
-def write_json(items, cfg, run_time, feed_stats):
+def write_json(items, cfg, run_time, feed_stats, hot=None):
     """把当天结果存成 data/YYYY-MM-DD.json，供网页看板渲染"""
     data_dir = cfg.get("data_dir", "data")
     if not os.path.isabs(data_dir):
@@ -1716,6 +1737,8 @@ def write_json(items, cfg, run_time, feed_stats):
         "sources_ok": sum(1 for v in feed_stats.values() if v["ok"]),
         "sources_total": len(feed_stats),
         "topics_order": list((cfg.get("topics", {}) or {}).keys()) + ["其他"],
+        # 热搜独立字段：不混进 items，不参与三栏判定/必看区/邮件去重
+        "hot": hot or [],
         "items": [
             {
                 "id": it["id"],
@@ -1759,6 +1782,94 @@ def cleanup_old(output_dir, keep_days):
                 os.remove(fp)
         except Exception:
             pass
+
+
+# ---------------------------------------------------------------- 热搜榜
+def _hot_overlap(a, b):
+    """热搜词与另一条热搜词/新闻标题是否说同一件事（短词也适用）"""
+    na, nb = norm_title(a), norm_title(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    # 数字对不上（两边都有且不同）通常是两件事，别硬并
+    n1, n2 = numbers_in(na), numbers_in(nb)
+    if n1 and n2 and n1 != n2:
+        return False
+    short, long_ = (na, nb) if len(na) <= len(nb) else (nb, na)
+    # 短词（>=4 字）被长标题完整包含 → 同一件事
+    if len(short) >= 4 and short in long_:
+        return True
+    # 中文二元组重合度：同一件事的不同写法常只差个别修饰字（"9名"）
+    ba = {na[i:i + 2] for i in range(len(na) - 1)}
+    bb = {nb[i:i + 2] for i in range(len(nb) - 1)}
+    if ba and bb and len(ba & bb) / len(ba | bb) >= 0.5:
+        return True
+    lcs = longest_common(na, nb)
+    if lcs >= 4 and lcs / len(short) >= 0.6:
+        return True
+    return similar(na, nb)
+
+
+def fetch_hot(cfg, items, run_time):
+    """抓抖音/微博热搜前 N，做两层去重：
+    ① 热搜之间撞车只留一条（按源顺序 + 榜顺序）
+    ② 与当天正式新闻撞车时优先保留正式新闻（丢热搜，不动 items）
+    结果单独返回，不混进 items，因此不参与三栏判定、不占必看区名额。
+    """
+    hcfg = cfg.get("hot_search") or {}
+    if not hcfg.get("enabled", False):
+        return []
+    top_n = int(hcfg.get("top_n", 3))
+    sources = hcfg.get("sources") or []
+    out = []
+    seen_hot = []
+    news_titles = [it.get("title", "") for it in items]
+    for src in sources:
+        name = src.get("name", "热搜")
+        kind = src.get("kind", "")
+        url = src.get("url", "")
+        if not url:
+            continue
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": UA,
+                "Referer": ("https://weibo.com/" if kind == "weibo"
+                            else "https://www.douyin.com/"),
+            })
+            with urllib.request.urlopen(req, timeout=15) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            cands = []
+            if kind == "douyin":
+                for x in (data.get("word_list") or []):
+                    w = (x.get("word") or "").strip()
+                    if w:
+                        cands.append((w, x.get("hot_value") or 0))
+            elif kind == "weibo":
+                for x in ((data.get("data") or {}).get("realtime") or []):
+                    if x.get("is_ad"):      # 微博榜里插的广告位，不算热搜
+                        continue
+                    w = (x.get("word") or "").strip().strip("#")
+                    if w:
+                        cands.append((w, x.get("num") or 0))
+            kept = 0
+            for w, heat in cands:
+                if kept >= top_n:
+                    break
+                if any(_hot_overlap(w, t) for t in news_titles):
+                    continue
+                if any(_hot_overlap(w, s) for s in seen_hot):
+                    continue
+                seen_hot.append(w)
+                out.append({
+                    "word": w, "source": name, "heat": int(heat or 0),
+                    "time": run_time.strftime("%m-%d %H:%M"),
+                })
+                kept += 1
+            print(f"  ✅ {name}：{kept} 条（前 {top_n}）")
+        except Exception as e:
+            print(f"  ⚠️ {name}：跳过（{str(e)[:60]}）")
+    return out
 
 
 # ---------------------------------------------------------------- 主流程
@@ -2108,7 +2219,12 @@ def main():
         # 仍然可以发一封"无更新"的邮件，这里选择不发
         return
 
-    report = build_report(items, cfg, run_time, feed_stats)
+    # 热搜榜：与当天正式新闻去重后单独成栏，不参与三栏/必看区/邮件节流
+    hot = fetch_hot(cfg, items, run_time)
+    if hot:
+        print(f"  热搜榜：{len(hot)} 条（已去重）")
+
+    report = build_report(items, cfg, run_time, feed_stats, hot=hot)
 
     if args.dry_run:
         print("\n--- 预览前 5 条 ---")
@@ -2122,7 +2238,7 @@ def main():
     print(f"报告已保存：{today_fp}")
 
     # 同时存一份结构化数据，供网页看板读取
-    write_json(items, cfg, run_time, feed_stats)
+    write_json(items, cfg, run_time, feed_stats, hot=hot)
 
     # 更新状态
     now_ts = run_time.timestamp()
@@ -2202,11 +2318,12 @@ def main():
             cfg_try.setdefault("limits", {}).update(over)
         plain, edition, sel = build_mail_body(
             items, cfg_try, run_time, exclude=exclude_ids, edition=ed_fix,
-            pushed_titles=pushed_titles)
+            pushed_titles=pushed_titles, hot=hot)
         if not sel["ids"]:
             print(f"  [邮件] 本轮 {len(items)} 条内容之前都推送过，不发邮件（宁少勿重）")
             return
-        html_mail = build_mail_html(items, cfg_try, run_time, sel, edition=ed_fix)
+        html_mail = build_mail_html(items, cfg_try, run_time, sel,
+                                    edition=ed_fix, hot=hot)
         size_kb = (len(plain.encode("utf-8")) + len(html_mail.encode("utf-8"))) / 1024
         if size_kb <= max_kb:
             break

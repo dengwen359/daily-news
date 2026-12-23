@@ -1103,6 +1103,21 @@ feeds:
       - https://rss.owo.nz/thepaper/featured
     enabled: true
 
+# ---------- 热搜榜（2026-12-23 用户要求）----------
+# 抖音/微博各取前 top_n 条，单独一栏，不参与三栏判定、不占必看区名额。
+# 重叠去重：热搜之间撞车只留一条；与当天正式新闻撞车时优先保留正式新闻。
+# 两个接口均实测免登录可直连（微博 data.realtime，过滤 is_ad；抖音 word_list）。
+hot_search:
+  enabled: true
+  top_n: 3
+  sources:
+    - name: 抖音热搜
+      kind: douyin
+      url: https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/word/
+    - name: 微博热搜
+      kind: weibo
+      url: https://weibo.com/ajax/side/hotSearch
+
 # ---------- 时间窗口 ----------
 # 只收最近 N 小时内发布的（小时）
 hours_window: 30
