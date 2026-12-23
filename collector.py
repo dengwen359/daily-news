@@ -18,6 +18,7 @@ import copy
 import json
 import html
 import ssl
+import socket
 import time
 import smtplib
 import hashlib
@@ -145,8 +146,41 @@ def load_config(path):
 
 
 # ---------------------------------------------------------------- 抓取
-def fetch(url, timeout=20, retries=2):
-    """带重试的抓取，遇到 429/网络抖动会自动退避重试"""
+def proxy_alive(proxy, timeout=1.5):
+    """代理端口 TCP 探活。电脑关机 / 客户端没开时 1.5 秒内返回 False，
+    避免整班在境外源的握手超时上干等（用户口径：用不了就跳过，不要死等）。"""
+    if not proxy:
+        return False
+    try:
+        u = urllib.parse.urlsplit(proxy if "://" in proxy else "http://" + proxy)
+        if u.scheme not in ("http", "https"):
+            print("  [代理] 只支持 http:// 端点，socks5 请先开一个 HTTP 口")
+            return False
+        host, port = u.hostname, u.port or 80
+        if not host:
+            return False
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except Exception:
+        return False
+
+
+def _build_opener(ctx, proxy=""):
+    """构造 opener。ProxyHandler({}) 表示强制直连，屏蔽系统全局代理，
+    保证央行/中新网这类境内源不会因机器上配了代理而被绕到境外 IP。"""
+    ph = (urllib.request.ProxyHandler({"http": proxy, "https": proxy})
+          if proxy else urllib.request.ProxyHandler({}))
+    return urllib.request.build_opener(
+        ph, urllib.request.HTTPSHandler(context=ctx))
+
+
+def fetch(url, timeout=20, retries=2, use_proxy=False):
+    """带重试的抓取，遇到 429/网络抖动会自动退避重试。
+
+    use_proxy=True 且环境变量 NEWS_PROXY 非空时，本次请求走代理；
+    否则一律直连。没配代理时行为与旧版完全一致。
+    """
+    proxy = (os.environ.get("NEWS_PROXY") or "").strip() if use_proxy else ""
     last_err = None
     for attempt in range(retries + 1):
         try:
@@ -158,7 +192,8 @@ def fetch(url, timeout=20, retries=2):
             ctx = ssl.create_default_context()
             ctx.check_hostname = False
             ctx.verify_mode = ssl.CERT_NONE
-            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+            opener = _build_opener(ctx, proxy)
+            with opener.open(req, timeout=timeout) as resp:
                 raw = resp.read()
             for enc in ("utf-8", "gb18030", "latin-1"):
                 try:
@@ -925,8 +960,9 @@ def save_mailed(mailed, max_age_days=3):
 
 
 def mail_slot(now):
-    """当前属于哪一份邮件：08:30 之后到 15:00 是早报，20:30 之后是晚报。
-    其余时间（中午、下午、凌晨）只抓数据不发信。"""
+    """当前属于哪一份邮件：08:30 之后到 15:00 是早报（直接发，不依赖电脑开机），
+    20:30 之后是晚报。注：主流程并未调用本函数，时段判断在 main() 内联完成，
+    这里仅保持口径一致。"""
     hm = now.hour * 100 + now.minute
     if 830 <= hm < 1500:
         return "am"
@@ -1442,12 +1478,14 @@ def send_mail(cfg, subject, body, body_html=""):
     msg["X-Mailer"] = "news-collector"
     text = msg.as_string()
 
-    # 465 走 SSL；连不上时退到 587 + STARTTLS。整体重试两轮，
-    # GitHub 跑机器偶尔和邮件服务器握手超时，重试一次基本都能过。
+    # 465 走 SSL；连不上时退到 587 + STARTTLS。网络类错误整体重试两轮，
+    # GitHub/NAS 跑机器偶尔和邮件服务器握手超时，重试一次基本都能过；
+    # 但内容类拒收（5xx/550）只试一次即放弃，靠漏发检测后续补发。
     plans = [(host, port, port != 465)]
     if port == 465:
         plans.append((host, 587, True))
     last_err = None
+    rejected = False
     for attempt in range(2):
         for h, p, use_tls in plans:
             try:
@@ -1468,9 +1506,24 @@ def send_mail(cfg, subject, body, body_html=""):
                 return True
             except Exception as e:
                 last_err = e
-                print(f"  [邮件] 第 {attempt + 1} 轮 {h}:{p} 失败：{e}")
+                emsg = str(e)
+                # 139 反垃圾明确拒收（5xx，典型 550 Mail rejected）：内容问题，
+                # 重试必败，只试一次即放弃，避免每个班次徒劳重试多端口/多轮。
+                is_reject = ("550" in emsg or "Mail rejected" in emsg
+                             or "reject" in emsg.lower()
+                             or (isinstance(e, smtplib.SMTPResponseException)
+                                 and getattr(e, "smtp_code", 0) >= 500))
+                if is_reject:
+                    rejected = True
+                    print(f"  [邮件] 第 {attempt + 1} 轮 {h}:{p} 失败：{e}（内容被拒，停止重试）")
+                    break
+        if rejected:
+            break
         time.sleep(5)
-    print(f"  [邮件] 发送失败：{last_err}")
+    if rejected:
+        print("  [邮件] 发送被拒（疑似反垃圾拦截），本班不再重试；将靠漏发检测在后续班次补发")
+    else:
+        print(f"  [邮件] 发送失败：{last_err}")
     return False
 
 
@@ -1674,7 +1727,9 @@ def write_json(items, cfg, run_time, feed_stats):
                 "also": it.get("also", [])[:5],
                 "topics": it["topics"],
                 "words": it["words"][:5],
-                "time": it["dt"].strftime("%H:%M") if it["dt"] else "",
+                # 时间带日期前缀（月-日 时:分）。看板和桌面通知都读这个字段，
+                # 延迟发送/隔天查看时才能分清新闻是哪天的（用户 2026-11-10 要求）。
+                "time": it["dt"].strftime("%m-%d %H:%M") if it["dt"] else "",
                 "score": round(it["score"], 1),
                 "level": it.get("level", 0),
                 "why": it.get("why", ""),
@@ -1736,6 +1791,16 @@ def main():
     _sp = cfg.get("speech_rules", {}) or {}
     speech_subj = _sp.get("subjects", []) or []
     speech_verb = _sp.get("verbs", []) or []
+    speech_geo = _sp.get("geo", []) or []
+    # 产业巨头通道（2026-11-10）：具名主体 + 产业事件词 → 美国重大
+    _ind = cfg.get("industry_rules", {}) or {}
+    ind_person = _ind.get("persons", []) or []
+    ind_subj = _ind.get("subjects", []) or []
+    ind_verb = _ind.get("verbs", []) or []
+    ind_excl = _ind.get("exclude", []) or []
+    # A 层（2026-11-10）：监管/司法机构 + 重大事件词。命中即算重大，不进 B 层噪音过滤
+    ind_auth = _ind.get("authority", []) or []
+    ind_major = _ind.get("major_verbs", []) or []
     feeds = [f for f in (cfg.get("feeds", []) or []) if f.get("enabled", True)]
     hours_window = int(cfg.get("hours_window", 30))
     # 没有时间字段的源，每个源最多取多少条
@@ -1749,10 +1814,26 @@ def main():
     feed_stats = {}
     pool = {}
     intl_fail = 0          # 连续失败的海外源数量
+    proxy_cfg = (os.environ.get("NEWS_PROXY") or "").strip()
+    proxy_on = False
+    skip_intl = False
+    if proxy_cfg:
+        if proxy_alive(proxy_cfg):
+            proxy_on = True
+            # 代理地址可能带账号密码，日志里只报「在线」，不打印端点
+            print("  [代理] 在线：仅 intl 源走代理，境内源保持直连")
+        else:
+            skip_intl = True
+            # 端点不在线（电脑关机 / 客户端没开）→ 本班外媒源直接跳过，零等待
+            print("  [代理] 端点不在线，本班跳过外媒源（境内源照常，不等握手）")
 
     for fd in feeds:
         name = fd.get("name", fd.get("url", "?"))
         is_intl = bool(fd.get("intl"))
+        if is_intl and skip_intl:
+            feed_stats[name] = {"ok": False, "count": 0,
+                                "error": "代理不在线，本班跳过外媒源"}
+            continue
         # 海外源连续失败 3 个，说明当前网络到不了境外，剩下的直接跳过
         if is_intl and intl_fail >= 3:
             feed_stats[name] = {"ok": False, "count": 0, "error": "网络无法访问境外源，已跳过"}
@@ -1765,12 +1846,18 @@ def main():
         try:
             xml_text = None
             last_err = None
-            # 境外源用短超时、不重试：连不上通常是网络不通，重试没意义
-            tmo = 8 if is_intl else 20
-            rty = 0 if is_intl else 2
+            # 没配代理：境外源短超时、不重试（连不上通常是网络不通，重试没意义）
+            # 配了代理：握手可能慢，给足 20 秒并允许重试一次
+            if is_intl and proxy_on:
+                tmo, rty = 20, 1
+            elif is_intl:
+                tmo, rty = 8, 0
+            else:
+                tmo, rty = 20, 2
             for u in urls:
                 try:
-                    xml_text = fetch(u, timeout=tmo, retries=rty)
+                    xml_text = fetch(u, timeout=tmo, retries=rty,
+                                     use_proxy=(is_intl and proxy_on))
                     break
                 except Exception as e:
                     last_err = e
@@ -1831,9 +1918,35 @@ def main():
                 is_inst = bool(fd.get("institution"))
                 fd_block = fd.get("block") or ""
                 # 总统/白宫的表态本身就是信号，不需要"事件强度词"
-                hit_speech = (any(kw_hit(k, title) for k in speech_subj)
-                              and any(kw_hit(k, title) for k in speech_verb))
-                if not hits and hit_speech:
+                subj_hit = any(kw_hit(k, title) for k in speech_subj)
+                verb_hit = any(kw_hit(k, title) for k in speech_verb)
+                geo_hit = any(kw_hit(k, title) for k in speech_geo)
+                hit_speech = subj_hit and verb_hit
+                # 地缘安全网（2026-11-10）：主语提到地缘实体即算美国重大，
+                # 恢复被删动词误伤的重要地缘表态（"特朗普称不后悔发动伊朗战事"）。
+                hit_geo_speech = subj_hit and geo_hit
+                # 产业巨头通道（2026-11-10）：分 A/B 两层。
+                # A 层｜重大事件：主体 + 监管/司法机构（国会、FBI、SEC、国家安全…）
+                #   或司法人事词（调查、起诉、免职…）→ 直接算重大，并豁免产品噪音排除。
+                #   锚点用【机构名】而不是动词——"免去CEO职务""出席闭门简报"
+                #   这类表述永远穷举不完动词（英伟达 -16.4% 那轮就是整条漏掉）。
+                # B 层｜经营事件：主体 + 财报/订单/产能等，且不含产品噪音。
+                ind_person_hit = any(kw_hit(k, title) for k in ind_person)
+                ind_subj_hit = any(kw_hit(k, title) for k in ind_subj)
+                ind_verb_hit = any(kw_hit(k, title) for k in ind_verb)
+                ind_excl_hit = any(kw_hit(k, title) for k in ind_excl)
+                ind_auth_hit = [k for k in ind_auth if kw_hit(k, title)]
+                ind_major_hit = [k for k in ind_major if kw_hit(k, title)]
+                # 人物冒号放行：只认"黄仁勋：xxx"这种人物名紧跟冒号的形式。
+                # 不认"马斯克描绘…童话："——那是观点/软文，不是产业表态。
+                ind_person_colon = any(
+                    re.search(re.escape(k) + r"\s*[：:]", title) for k in ind_person)
+                ind_core = ind_person_hit or ind_subj_hit
+                hit_industry_major = ind_core and bool(ind_auth_hit or ind_major_hit)
+                hit_industry = hit_industry_major or (
+                    (not ind_excl_hit)
+                    and ((ind_core and ind_verb_hit) or ind_person_colon))
+                if not hits and (hit_speech or hit_geo_speech or hit_industry):
                     hits, words = ["美国重大"], []
                 if not hits and fd_block and (is_inst or (hit_int and fd.get("intl"))):
                     # 只给外媒兜底：英文标题常不写机构全名（"Fed cuts rates"）。
@@ -1842,8 +1955,12 @@ def main():
                     hits, words = [fd_block], []
                 if not hits:
                     continue
-                if not (is_inst or hit_int or hit_speech):
+                if not (is_inst or hit_int or hit_speech or hit_geo_speech or hit_industry):
                     continue
+                # 主语提到地缘实体：归美国重大（override 到首栏），宁可不漏重要地缘
+                # 产业主体被监管/司法打击：同样 override 到首栏，且定为重大
+                if hit_geo_speech or hit_industry_major:
+                    hits = ["美国重大"]
                 # 一条只留一个主归属：同一条稿子可能同时命中美国栏和国际栏
                 # （比如"特朗普宣布制裁伊朗"），按 weight 取主栏，
                 # 免得同一条新闻在三个栏目里各出现一次。
@@ -1851,9 +1968,12 @@ def main():
                 hits = hits[:1]
                 # 2=突发（战争、天灾、重大事故、总统级宣布）
                 # 1=重大（政策发布、监管动作、宏观数据）
-                level = 2 if hit_breaking else 1
+                # 产业主体被调查/免职/起诉 → 按 2 处理，它跟突发一样冲击股价
+                level = 2 if (hit_breaking or hit_industry_major) else 1
 
                 why = hit_breaking[0] if hit_breaking else (hit_int[0] if hit_int else "")
+                if hit_industry_major and not why:
+                    why = "监管司法·" + "、".join((ind_auth_hit + ind_major_hit)[:2])
                 iid = item_id(link, title)
                 score = 0
                 for t in hits:
@@ -1882,7 +2002,7 @@ def main():
                         old["score"] = score
                     if level > old.get("level", 0):
                         old["level"] = level
-                    if hit_must and not old.get("why"):
+                    if why and not old.get("why"):
                         old["why"] = why
                     continue
 
@@ -2035,8 +2155,8 @@ def main():
         slot, state_key = "am", today_key
     elif run_hm >= 2030:
         slot, state_key = "pm", today_key
-    elif run_hm < 830:
-        # 凌晨（00:00-08:29）：昨天晚报还没发过 -> 补发
+    elif run_hm < 900:
+        # 凌晨（00:00-08:59）：昨天晚报还没发过 -> 补发
         ykey = (run_time - dt.timedelta(days=1)).strftime("%Y-%m-%d")
         if not (mstate.get(ykey) or {}).get("pm"):
             slot, state_key, edition = "pm", ykey, "晚报"
@@ -2047,6 +2167,9 @@ def main():
     if not slot:
         print(f"  [邮件] {run_time.strftime('%H:%M')} 该发的都发过了，本次只抓取")
         return
+    # 早报从 08:30 起直接发（不依赖电脑开机/代理在线）：盘前必有境内早报；
+    # 若 08:30 用户未开机则外媒为空，9 点后抓到的外媒只进看板/晚报，不重发早报。
+    # 旧逻辑「代理不在线留信到开机班」已取消——用户常 12 点后才开机，会拖到中午。
     if edition:
         print(f"  [邮件] 发现 {state_key} 的{edition}漏发，本次补发")
     if not force and (mstate.get(state_key) or {}).get(slot):
