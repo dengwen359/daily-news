@@ -1,9 +1,9 @@
 {
  "date": "2027-01-01",
- "generated_at": "2027-01-01 21:30",
+ "generated_at": "2027-01-01 22:30",
  "hours_window": 30,
- "count": 57,
- "sources_ok": 17,
+ "count": 59,
+ "sources_ok": 10,
  "sources_total": 21,
  "topics_order": [
   "美国重大",
@@ -15,38 +15,38 @@
   {
    "word": "2026硬核成绩单",
    "source": "抖音热搜",
-   "heat": 11309712,
-   "time": "01-01 21:30"
+   "heat": 11427611,
+   "time": "01-01 22:30"
   },
   {
    "word": "军人家属证正式启用",
    "source": "抖音热搜",
-   "heat": 11256386,
-   "time": "01-01 21:30"
+   "heat": 11296860,
+   "time": "01-01 22:30"
   },
   {
    "word": "羊年当然要做小羊美甲",
    "source": "抖音热搜",
-   "heat": 11154746,
-   "time": "01-01 21:30"
+   "heat": 11139539,
+   "time": "01-01 22:30"
   },
   {
    "word": "2027新年贺词",
    "source": "微博热搜",
-   "heat": 1001049,
-   "time": "01-01 21:30"
+   "heat": 1001113,
+   "time": "01-01 22:30"
   },
   {
    "word": "3.5亿台iPhone或面临威胁",
    "source": "微博热搜",
-   "heat": 703880,
-   "time": "01-01 21:30"
+   "heat": 750141,
+   "time": "01-01 22:30"
   },
   {
-   "word": "新年贺词首次提到短剧",
+   "word": "2027万事可期",
    "source": "微博热搜",
-   "heat": 559925,
-   "time": "01-01 21:30"
+   "heat": 599226,
+   "time": "01-01 22:30"
   }
  ],
  "items": [
@@ -258,28 +258,6 @@
    "ai": ""
   },
   {
-   "id": "299f3ecb3809338d",
-   "title": "俄国防部：停火期间乌军违规超4000次",
-   "link": "https://www.jiemian.com/article/15513724.html",
-   "summary": "当地时间2027年1月1日午间，俄罗斯国防部通报称，2026年12月31日0时01分新年停火实施起至2027年1月1日通报时，乌方共违反停火制度4007次，包括实施导弹袭击1次，使用无人机3840架，投弹431次，炮击162次，以及向俄军阵地发起攻击4次。目前，乌克兰方面对此暂无回应。（央视新闻）",
-   "body": "",
-   "source": "界面新闻",
-   "also": [],
-   "topics": [
-    "突发事件"
-   ],
-   "words": [
-    "停火"
-   ],
-   "time": "01-01 19:03",
-   "score": 22.7,
-   "level": 2,
-   "why": "停火",
-   "tier": "",
-   "group": "界面新闻",
-   "ai": ""
-  },
-  {
    "id": "b3620173260fbff5",
    "title": "胡塞武装媒体称沙特空袭也门致10人死亡",
    "link": "https://www.jiemian.com/article/15513483.html",
@@ -297,6 +275,28 @@
    "score": 22.6,
    "level": 2,
    "why": "空袭",
+   "tier": "",
+   "group": "界面新闻",
+   "ai": ""
+  },
+  {
+   "id": "299f3ecb3809338d",
+   "title": "俄国防部：停火期间乌军违规超4000次",
+   "link": "https://www.jiemian.com/article/15513724.html",
+   "summary": "当地时间2027年1月1日午间，俄罗斯国防部通报称，2026年12月31日0时01分新年停火实施起至2027年1月1日通报时，乌方共违反停火制度4007次，包括实施导弹袭击1次，使用无人机3840架，投弹431次，炮击162次，以及向俄军阵地发起攻击4次。目前，乌克兰方面对此暂无回应。（央视新闻）",
+   "body": "",
+   "source": "界面新闻",
+   "also": [],
+   "topics": [
+    "突发事件"
+   ],
+   "words": [
+    "停火"
+   ],
+   "time": "01-01 19:03",
+   "score": 22.6,
+   "level": 2,
+   "why": "停火",
    "tier": "",
    "group": "界面新闻",
    "ai": ""
@@ -347,6 +347,28 @@
    "score": 21.2,
    "level": 1,
    "why": "国务院",
+   "tier": "must",
+   "group": "chinanews",
+   "ai": ""
+  },
+  {
+   "id": "7246cafaa43b0c3a",
+   "title": "五中全会精神在基层丨集市“摆摊”听民声 合力化解心头难",
+   "link": "https://www.chinanews.com.cn/gn/2027/01-01/10758773.shtml",
+   "summary": "冬日的乌蒙山区热闹喧腾，商贩吆喝声此起彼伏，赶集乡亲往来穿梭。集市一侧，几张简易方桌前，乡镇干部坐班值守，群众顺路就能唠家常、提诉求。党的二十届五中全会审议通过的《中共中央关于持之以恒推进全面从严治党若干重大问题的决定》提出，“持续抓好民生领域信访问题化解”“落实领导干部宣传党的路线方针政策下基层、调查研究下基层、信访接待下基层、现场办公下基层制度，落实党员、干部直接联系服务群众制度”。贵州省毕节市以赶集日“摆摊接访”推动干部走出办公室，变“群众上访”为“干部下访”。当地279个乡镇(街道)常态化“摆摊接访”，信访、农业农村、民政等部门干部联合参与，面对面倾听、解决群众急难愁盼的问题。",
+   "body": "冬日的乌蒙山区热闹喧腾，商贩吆喝声此起彼伏，赶集乡亲往来穿梭。集市一侧，几张简易方桌前，乡镇干部坐班值守，群众顺路就能唠家常、提诉求。党的二十届五中全会审议通过的《中共中央关于持之以恒推进全面从严治党若干重大问题的决定》提出，“持续抓好民生领域信访问题化解”“落实领导干部宣传党的路线方针政策下基层、调查研究下基层、信访接待下基层、现场办公下基层制度，落实党员、干部直接联系服务群众制度”。贵州省毕节市以赶集日“摆摊接访”推动干部走出办公室，变“群众上访”为“干部下访”。当地279个乡镇(街道)常态化“摆摊接访”，信访、农业农村、民政等部门干部联合参与，面对面倾听、解决群众急难愁盼的问题。",
+   "source": "中国新闻网·国内",
+   "also": [],
+   "topics": [
+    "国内政策"
+   ],
+   "words": [
+    "全会"
+   ],
+   "time": "01-01 21:29",
+   "score": 26.9,
+   "level": 1,
+   "why": "全会",
    "tier": "must",
    "group": "chinanews",
    "ai": ""
@@ -410,7 +432,7 @@
     "白宫"
    ],
    "time": "01-01 16:18",
-   "score": 19.4,
+   "score": 19.2,
    "level": 2,
    "why": "监管司法·监管机构",
    "tier": "",
@@ -461,7 +483,7 @@
     "关税"
    ],
    "time": "01-01 18:48",
-   "score": 16.7,
+   "score": 16.5,
    "level": 1,
    "why": "加征关税",
    "tier": "",
@@ -507,7 +529,7 @@
     "美联储"
    ],
    "time": "01-01 07:30",
-   "score": 15.3,
+   "score": 15.1,
    "level": 1,
    "why": "降息",
    "tier": "",
@@ -530,7 +552,7 @@
     "关税"
    ],
    "time": "01-01 06:21",
-   "score": 15.1,
+   "score": 15.0,
    "level": 1,
    "why": "关税",
    "tier": "",
@@ -690,7 +712,7 @@
     "美股"
    ],
    "time": "01-01 07:30",
-   "score": 13.3,
+   "score": 13.1,
    "level": 1,
    "why": "暴涨",
    "tier": "",
@@ -735,11 +757,55 @@
     "伊朗"
    ],
    "time": "01-01 06:00",
-   "score": 13.1,
+   "score": 12.9,
    "level": 1,
    "why": "",
    "tier": "",
    "group": "华尔街见闻·文章",
+   "ai": ""
+  },
+  {
+   "id": "2429f60b6b5813b5",
+   "title": "特朗普回应是否向古巴派地面部队",
+   "link": "https://www.jiemian.com/article/15513832.html",
+   "summary": "据美国有线电视新闻网（CNN）记者今天（1月1日）在社交媒体平台发文称，美国总统特朗普在当地时间2026年12月31日的海湖庄园晚宴期间谈及古巴问题时表示“所有选项都摆在桌面上”。据这名记者称，她当时问特朗普“是否认为可以在不派遣地面部队的情况下实现其所谓‘自由古巴’的目标”。特朗普对此回应称：“所有选项都摆在桌面上。”（CCTV国际时讯）",
+   "body": "",
+   "source": "界面新闻",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "特朗普"
+   ],
+   "time": "01-01 21:57",
+   "score": 12.9,
+   "level": 1,
+   "why": "",
+   "tier": "",
+   "group": "界面新闻",
+   "ai": ""
+  },
+  {
+   "id": "82eeddb423c4860d",
+   "title": "Trump weighs new attacks on Iran. And, what the world can expect for the year ahead",
+   "link": "https://www.npr.org/2027/01/01/g-s1-162026/up-first-newsletter-trump-iran-east-potomac-park-canada-tariffs-world-changes-2027",
+   "summary": "There is growing uncertainty that diplomatic talks will help prevent another escalation between Iran and the U.S. And, NPR international correspondents weigh in on what to keep an eye on this year.",
+   "body": "",
+   "source": "NPR·国际",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "Trump"
+   ],
+   "time": "",
+   "score": 12.9,
+   "level": 1,
+   "why": "",
+   "tier": "",
+   "group": "npr",
    "ai": ""
   },
   {
@@ -758,11 +824,33 @@
     "美联储"
    ],
    "time": "01-01 05:29",
-   "score": 13.0,
+   "score": 12.9,
    "level": 1,
    "why": "",
    "tier": "",
    "group": "华尔街见闻·文章",
+   "ai": ""
+  },
+  {
+   "id": "57a1fafd8fe55386",
+   "title": "Iran to Host Talks With Regional Powers as Trump Weighs Strikes",
+   "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html",
+   "summary": "The Iranian Foreign Ministry said it would meet with officials from Egypt, Pakistan, Qatar, Saudi Arabia and Turkey in Tehran, as President Trump considers renewing attacks after months of stalemate.",
+   "body": "",
+   "source": "纽约时报·国际",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [
+    "Trump"
+   ],
+   "time": "",
+   "score": 12.8,
+   "level": 1,
+   "why": "",
+   "tier": "must",
+   "group": "nyt",
    "ai": ""
   },
   {
@@ -780,55 +868,11 @@
     "美联储"
    ],
    "time": "01-01 04:45",
-   "score": 12.9,
+   "score": 12.8,
    "level": 1,
    "why": "加息",
    "tier": "",
    "group": "华尔街见闻·文章",
-   "ai": ""
-  },
-  {
-   "id": "82eeddb423c4860d",
-   "title": "Trump weighs new attacks on Iran. And, what the world can expect for the year ahead",
-   "link": "https://www.npr.org/2027/01/01/g-s1-162026/up-first-newsletter-trump-iran-east-potomac-park-canada-tariffs-world-changes-2027",
-   "summary": "There is growing uncertainty that diplomatic talks will help prevent another escalation between Iran and the U.S. And, NPR international correspondents weigh in on what to keep an eye on this year.",
-   "body": "",
-   "source": "NPR·国际",
-   "also": [],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [
-    "Trump"
-   ],
-   "time": "01-01 20:23",
-   "score": 12.9,
-   "level": 1,
-   "why": "",
-   "tier": "",
-   "group": "npr",
-   "ai": ""
-  },
-  {
-   "id": "57a1fafd8fe55386",
-   "title": "Iran to Host Talks With Regional Powers as Trump Weighs Strikes",
-   "link": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html",
-   "summary": "The Iranian Foreign Ministry said it would meet with officials from Egypt, Pakistan, Qatar, Saudi Arabia and Turkey in Tehran, as President Trump considers renewing attacks after months of stalemate.",
-   "body": "",
-   "source": "纽约时报·国际",
-   "also": [],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [
-    "Trump"
-   ],
-   "time": "01-01 19:31",
-   "score": 12.8,
-   "level": 1,
-   "why": "",
-   "tier": "must",
-   "group": "nyt",
    "ai": ""
   },
   {
@@ -981,7 +1025,7 @@
     "特朗普"
    ],
    "time": "01-01 12:17",
-   "score": 11.8,
+   "score": 11.7,
    "level": 1,
    "why": "",
    "tier": "must",
@@ -1002,7 +1046,7 @@
    "words": [
     "Trump"
    ],
-   "time": "01-01 10:10",
+   "time": "",
    "score": 11.6,
    "level": 1,
    "why": "",
@@ -1025,7 +1069,7 @@
     "特朗普"
    ],
    "time": "01-01 09:35",
-   "score": 11.5,
+   "score": 11.4,
    "level": 1,
    "why": "",
    "tier": "must",
@@ -1088,32 +1132,12 @@
    "words": [
     "Trump"
    ],
-   "time": "12-31 23:08",
+   "time": "",
    "score": 10.2,
    "level": 1,
    "why": "",
    "tier": "must",
    "group": "nyt",
-   "ai": ""
-  },
-  {
-   "id": "25c78a7fa8f3c78f",
-   "title": "马斯克Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身\"AI四强\"",
-   "link": "https://wallstreetcn.com/articles/3789368",
-   "summary": "让AI写一个小游戏，已经不是什么稀奇事了。但如果让它把整个曼哈顿搬进电脑里呢？马斯克的Grok 5交出了一份这样的作业。 当地时间12月31日，马斯克旗下SpaceX超级智能部门（SpaceXSI）正式发布新一代旗舰模型Grok 5 Beta。 这款被官方定义为专为编程、工程和知识工作打造的旗舰模型，在多项核心指标上实现了惊人的跨越式增长。 在SpaceX公布的测试中，Grok 5在模拟SpaceX可重复使用火箭研发问题的导航与控制测试中取得94.8%的成绩，远高于上一代Grok 4.7的33.1%。 第三方评测机构Artificial Analysis公布的数据同样显示， Grok 5的综合智能指数从上一代的34分跃升至60分，已经进入当前领先模型的竞争行列 。尽管它仍落后于Claude Opus 5.6和GPT-6.3 Astra，但与头部模型之间的差距明显缩小。 此次发布还展示了多个",
-   "body": "",
-   "source": "华尔街见闻·文章",
-   "also": [],
-   "topics": [
-    "美国重大"
-   ],
-   "words": [],
-   "time": "01-01 13:49",
-   "score": 10.0,
-   "level": 1,
-   "why": "",
-   "tier": "",
-   "group": "华尔街见闻·文章",
    "ai": ""
   },
   {
@@ -1130,7 +1154,7 @@
    "words": [
     "Trump"
    ],
-   "time": "12-31 18:33",
+   "time": "",
    "score": 10,
    "level": 1,
    "why": "",
@@ -1180,6 +1204,26 @@
    "why": "",
    "tier": "must",
    "group": "bbc",
+   "ai": ""
+  },
+  {
+   "id": "25c78a7fa8f3c78f",
+   "title": "马斯克Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身\"AI四强\"",
+   "link": "https://wallstreetcn.com/articles/3789368",
+   "summary": "让AI写一个小游戏，已经不是什么稀奇事了。但如果让它把整个曼哈顿搬进电脑里呢？马斯克的Grok 5交出了一份这样的作业。 当地时间12月31日，马斯克旗下SpaceX超级智能部门（SpaceXSI）正式发布新一代旗舰模型Grok 5 Beta。 这款被官方定义为专为编程、工程和知识工作打造的旗舰模型，在多项核心指标上实现了惊人的跨越式增长。 在SpaceX公布的测试中，Grok 5在模拟SpaceX可重复使用火箭研发问题的导航与控制测试中取得94.8%的成绩，远高于上一代Grok 4.7的33.1%。 第三方评测机构Artificial Analysis公布的数据同样显示， Grok 5的综合智能指数从上一代的34分跃升至60分，已经进入当前领先模型的竞争行列 。尽管它仍落后于Claude Opus 5.6和GPT-6.3 Astra，但与头部模型之间的差距明显缩小。 此次发布还展示了多个",
+   "body": "",
+   "source": "华尔街见闻·文章",
+   "also": [],
+   "topics": [
+    "美国重大"
+   ],
+   "words": [],
+   "time": "01-01 13:49",
+   "score": 9.9,
+   "level": 1,
+   "why": "",
+   "tier": "",
+   "group": "华尔街见闻·文章",
    "ai": ""
   },
   {
@@ -1235,7 +1279,7 @@
    ],
    "words": [],
    "time": "12-31 23:55",
-   "score": 8.3,
+   "score": 8.2,
    "level": 1,
    "why": "",
    "tier": "",
